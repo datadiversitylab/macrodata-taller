@@ -1,0 +1,32 @@
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 10 x64 (build 19045)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Spanish_Colombia.utf8  LC_CTYPE=Spanish_Colombia.utf8   
+[3] LC_MONETARY=Spanish_Colombia.utf8 LC_NUMERIC=C                     
+[5] LC_TIME=Spanish_Colombia.utf8    
+
+time zone: America/Bogota
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] nlme_3.1-172   geiger_2.0.12  phytools_2.5-2 maps_3.4.4     ape_5.8-1     
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-6            expm_1.0-1              compiler_4.6.2          Rcpp_1.1.2             
+ [5] parallel_4.6.2          optimParallel_1.0-3     lattice_0.23-1          coda_0.19-4.1          
+ [9] generics_0.1.4          igraph_2.3.4            DEoptim_2.2-8           iterators_1.0.14       
+[13] MASS_7.3-66             subplex_1.9             rlang_1.3.0             fastmatch_1.1-8        
+[17] deSolve_1.42            quadprog_1.5-8          doParallel_1.0.17       cli_3.6.6              
+[21] magrittr_2.0.5          phangorn_2.12.1         combinat_0.0-9          digest_0.6.39          
+[25] foreach_1.5.2           grid_4.6.2              rstudioapi_0.19.0       mvtnorm_1.5-0          
+[29] lifecycle_1.0.5         clusterGeneration_1.3.8 mnormt_2.1.2            scatterplot3d_0.3-45   
+[33] numDeriv_2016.8-1.1     codetools_0.2-20        stats4_4.6.2            tools_4.6.2            
+[37] pkgconfig_2.0.3        
