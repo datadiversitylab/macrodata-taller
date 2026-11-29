@@ -64,8 +64,6 @@ tabla <- data.frame(
 # Y si usas uno solo o una muestra de la posterior
 
 arbol <- read.tree("datos/arboles/McTavish.tre")
-Ntip(arbol)
-
 is.binary(arbol)
 
 # --- DECISION 7. Como empatar los nombres ------------------------------------
@@ -73,8 +71,12 @@ is.binary(arbol)
 
 tabla$especie_arbol <- gsub(" ", "_", tabla$especie)
 en_ambos <- intersect(arbol$tip.label, tabla$especie_arbol)
+en_ambos
 
 no_empataron <- setdiff(tabla$especie_arbol, arbol$tip.label)
+class(no_empataron)
+no_empataron
+
 write.csv(data.frame(especie = no_empataron), file.path(salida, "nombres_sin_empatar.csv"), row.names = FALSE)
 
 
