@@ -1,7 +1,7 @@
 equipo,decision,opcion,alternativas,justificacion,momento
-ciudad-equipoxx,Fuente de masa corporal,,,,
-ciudad-equipoxx,Transformacion de la masa,,,,
-ciudad-equipoxx,Resumen de la altitud,,,,
+quibdo-equipo03,Fuente de masa corporal, Average Mass, Nos parece más idoneo trabajar con esta columna debido a que existen menos NA y nos parece que usar el promedio es la mejor opción para tener un resultadpo más veridico, y cercano a la realidad, y es la forma más representativa de los datos. 
+quibdo-equipo03,Transformacion de la masa, log base 10 default, Porque solo es un artefacto para representar los datos graficamente y no afecta el resultado directamente.
+quibdo-equipo03,Resumen de la altitud,
 ciudad-equipoxx,Especies con limites codificados como letra,,,,
 ciudad-equipoxx,Especies con masa o altitud faltante,,,,
 ciudad-equipoxx,Arbol filogenetico,,,,
