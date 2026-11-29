@@ -27,10 +27,24 @@ masa <- colibries$"Average Mass"
 # Sin transformar, logaritmo, raiz cuadrada
 
 log_masa <- log(masa)
+sqrt_masa <- sqrt(masa)
 
+hist(sqrt_masa, col = "blue")
+hist(log_masa, col = "blue")
+shapiro.test(sqrt_masa)
+shapiro.test(log_masa) #obtuvo el w más alto
+shapiro.test(masa)
 
 # --- DECISION 3. Como resumir la altitud -------------------------------------
 # NormMin, NormMax, punto medio del rango normal, punto medio de Xmin y Xmax
+
+head(sort(unique(colibries$Xmin)))#quita duplicados, organiza, 
+table(colibries$Xmin[is.na(suppressWarnings(as.numeric(colibries$Xmin)))])
+
+head(sort(unique(colibries$Xmax)))#quita duplicados, organiza, 
+table(colibries$Xmax[is.na(suppressWarnings(as.numeric(colibries$Xmax)))])
+
+str(colibries)
 
 
 # --- DECISION 4. Especies con L, F o M ---------------------------------------
@@ -45,9 +59,9 @@ convertir_altitud <- function(x) {
   numerico
 }
 
-norm_min <- convertir_altitud(colibries$"NormMin")
-norm_max <- convertir_altitud(colibries$"NormMax")
-altitud <- (norm_min + norm_max) / 2
+X_min <- convertir_altitud(colibries$"Xmin")
+X_max <- convertir_altitud(colibries$"Xmax")
+altitud <- (X_min + X_max) / 2
 
 colibries$"Scientific Name" <- colibries$`Latin (BirdLife > IOC > Clements>AviList)`
 
@@ -57,6 +71,11 @@ tabla <- data.frame(
   altitud_km = altitud / 1000,
   stringsAsFactors = FALSE
 )
+
+is.na(masa_sinna)
+sum(is.na(masa_sinna))
+
+masa_sinna <- masa[-251]
 
 
 # --- DECISION 5. Que arbol ---------------------------------------------------
@@ -138,8 +157,8 @@ dev.off()
 writeLines(capture.output(sessionInfo()), file.path(salida, "sessionInfo.txt"))
 
 # Ahora copiamos el template de decisiones.csv a tu capeta. No olvides llenarlo
-file.copy(from = file.path("equipos", "bogota-equipo00", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
+file.copy(from = file.path("equipos", "quibdo_equipo09", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
 
 # Copia a tu path y modifica el README.md
-file.copy(from = file.path("equipos", "bogota-equipo00", "README.md"), to = file.path(salida, "README.md"))
+file.copy(from = file.path("equipos", "quibdo_equipo09", "README.md"), to = file.path(salida, "README.md"))
 
