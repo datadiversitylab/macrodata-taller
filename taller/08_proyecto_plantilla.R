@@ -6,6 +6,7 @@
 # Nombre 2: [Nombre integrante 2]
 
 library(ape)
+
 library(nlme)
 
 # Ciudades: bogota, barranquilla, pasto, quibdo
