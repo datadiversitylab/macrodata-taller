@@ -20,14 +20,16 @@ colibries <- datos[datos$`Family IOC 15.1` == "Trochilidae", ]
 # --- DECISION 1. Que columna de masa -----------------------------------------
 # Average Mass, solo machos, solo hembras, punto medio de minimo y maximo
 
-masa <- colibries$"Average Mass"
+masa <- colibries$"Average Mass" 
 
 
 # --- DECISION 2. Transformar o no --------------------------------------------
 # Sin transformar, logaritmo, raiz cuadrada
-
+hist(datos$"Average Mass")
 log_masa <- log(masa)
-
+hist(log_masa)
+raiz_masa <- sqrt(masa)
+hist(raiz_masa)
 
 # --- DECISION 3. Como resumir la altitud -------------------------------------
 # NormMin, NormMax, punto medio del rango normal, punto medio de Xmin y Xmax
@@ -36,17 +38,10 @@ log_masa <- log(masa)
 # --- DECISION 4. Especies con L, F o M ---------------------------------------
 # Descartar, convertir al punto medio, imputar, tratar como categorica
 
-convertir_altitud <- function(x) {
-  x <- trimws(as.character(x))
-  equivalencias <- c(L = 250, F = 750, M = 1500)
-  numerico <- suppressWarnings(as.numeric(x))
-  letra <- x %in% names(equivalencias)
-  numerico[letra] <- equivalencias[x[letra]]
-  numerico
-}
 
-norm_min <- convertir_altitud(colibries$"NormMin")
-norm_max <- convertir_altitud(colibries$"NormMax")
+
+norm_min <- as.numeric(colibries$"NormMin")
+norm_max <- as.numeric(colibries$"NormMax")
 altitud <- (norm_min + norm_max) / 2
 
 colibries$"Scientific Name" <- colibries$`Latin (BirdLife > IOC > Clements>AviList)`
@@ -64,7 +59,6 @@ tabla <- data.frame(
 # Y si usas uno solo o una muestra de la posterior
 
 arbol <- read.tree("datos/arboles/McTavish.tre")
-
 
 # --- DECISION 7. Como empatar los nombres ------------------------------------
 # Exacto, sinonimia manual con una lista taxonomica, busqueda difusa
@@ -100,30 +94,38 @@ arbol$edge.length[arbol$edge.length == 0] <- 1e-8
 # --- DECISION 9. Que modelo --------------------------------------------------
 # corBrownian, corPagel, corMartins, modelo mixto. Y si incluyes error de medicion
 
-modelo <- gls(log_masa ~ altitud_km,
+modeloP <- gls(log_masa ~ altitud_km,
               correlation = corPagel(1, phy = arbol, form = ~especie_arbol),
               data = tabla, method = "ML")
 
-summary(modelo)
+summary(modeloP)
+confint(modeloP)
 
+modeloB <- gls(log_masa ~ altitud_km,
+              correlation = corBrownian(1, phy = arbol, form = ~especie_arbol),
+              data = tabla, method = "ML")
+
+summary(modeloB)
+
+AIC(modeloP, modeloB)
 
 # --- Guardar -----------------------------------------------------------------
 
-coeficientes <- summary(modelo)$tTable
-intervalo <- confint(modelo)
+coeficientes <- summary(modeloP)$tTable
+intervalo <- confint(modeloP)
 
 resultados <- data.frame(
   equipo = equipo,
   respuesta = "log(masa corporal)",
-  predictor = "DESCRIBE AQUI COMO RESUMISTE LA ALTITUD",
+  predictor = "Punto medio del rango normal",
   estimado = coeficientes["altitud_km", "Value"],
   error_estandar = coeficientes["altitud_km", "Std.Error"],
   ic_inferior = intervalo["altitud_km", 1],
   ic_superior = intervalo["altitud_km", 2],
   valor_p = coeficientes["altitud_km", "p-value"],
   n = nrow(tabla),
-  modelo = "DESCRIBE AQUI EL MODELO QUE AJUSTASTE",
-  arbol = "DESCRIBE AQUI QUE ARBOL USASTE",
+  modelo = "corPagel",
+  arbol = "MacTavish",
   stringsAsFactors = FALSE
 )
 
@@ -137,7 +139,7 @@ dev.off()
 
 writeLines(capture.output(sessionInfo()), file.path(salida, "sessionInfo.txt"))
 
-# Ahora copiamos el template de decisiones.csv a tu capeta. No olvides llenarlo
+# Ahora copiamos el template de decisiones.csv a tu carpeta. No olvides llenarlo
 file.copy(from = file.path("equipos", "bogota-equipo00", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
 
 # Copia a tu path y modifica el README.md
