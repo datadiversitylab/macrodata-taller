@@ -117,7 +117,7 @@ intervalo <- confint(modelo)
 resultados <- data.frame(
   equipo = equipo,
   respuesta = "log(masa corporal)",
-  predictor = "DESCRIBE AQUI COMO RESUMISTE LA ALTITUD",
+  predictor = "NormMin y Normax",
   estimado = coeficientes["altitud_km", "Value"],
   error_estandar = coeficientes["altitud_km", "Std.Error"],
   ic_inferior = intervalo["altitud_km", 1],
@@ -140,8 +140,8 @@ dev.off()
 writeLines(capture.output(sessionInfo()), file.path(salida, "sessionInfo.txt"))
 
 # Ahora copiamos el template de decisiones.csv a tu capeta. No olvides llenarlo
-file.copy(from = file.path("equipos", "bogota-equipo00", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
+file.copy(from = file.path("equipos", "quibdo-equipo03", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
 
 # Copia a tu path y modifica el README.md
-file.copy(from = file.path("equipos", "bogota-equipo00", "README.md"), to = file.path(salida, "README.md"))
+file.copy(from = file.path("equipos", "quibdo-equipo03", "README.md"), to = file.path(salida, "README.md"))
 
