@@ -1,13 +1,13 @@
 equipo,decision,opcion,alternativas,justificacion,momento
-ciudad-equipoxx,Fuente de masa corporal,,,,
-ciudad-equipoxx,Transformacion de la masa,,,,
-ciudad-equipoxx,Resumen de la altitud,,,,
-ciudad-equipoxx,Especies con limites codificados como letra,,,,
-ciudad-equipoxx,Especies con masa o altitud faltante,,,,
-ciudad-equipoxx,Arbol filogenetico,,,,
-ciudad-equipoxx,Numero de arboles,,,,
-ciudad-equipoxx,Politomias,,,,
-ciudad-equipoxx,Ramas de longitud cero,,,,
-ciudad-equipoxx,Emparejamiento de nombres,,,,
-ciudad-equipoxx,Modelo,,,,
-ciudad-equipoxx,Error de medicion,,,,
+quibdo_equipo09,Fuente de masa corporal,AverageMass,,,antes
+quibdo_equipo09,Transformacion de la masa,log,,Mejor resultado en Shapiro Wilks,antes
+quibdo_equipo09,Resumen de la altitud,(xMax + xMin / 2),,Consideración del rango completo de distribucion altitudinal,antes
+quibdo_equipo09,Especies con limites codificados como letra,L -> 250,,Punto medio para el rango 0 a 500 m,antes
+quibdo_equipo09,Especies con masa o altitud faltante,eliminado [251],,,antes
+quibdo_equipo09,Arbol filogenetico,"McTavish et al., 2025",,El arbol más reciente,antes
+quibdo_equipo09,Numero de arboles,1,,,antes
+quibdo_equipo09,Politomias,,,,
+quibdo_equipo09,Ramas de longitud cero,,,,
+quibdo_equipo09,Emparejamiento de nombres,,,,
+quibdo_equipo09,Modelo,,,,
+quibdo_equipo09,Error de medicion,,,,
