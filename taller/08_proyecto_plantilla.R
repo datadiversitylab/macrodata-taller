@@ -137,14 +137,9 @@ dev.off()
 
 writeLines(capture.output(sessionInfo()), file.path(salida, "sessionInfo.txt"))
 
-# Guarda este archivo como analisis.R tu carpeta de trabajo. Este es el path
-file.path(salida, "analisis.R")
-
 # Ahora copiamos el template de decisiones.csv a tu capeta. No olvides llenarlo
-file.path(salida, "decisiones.csv")
+file.copy(from = file.path("equipos", "bogota-equipo00", "decisiones_template.csv"), to = file.path(salida, "decisiones.csv"))
 
 # Copia a tu path y modifica el README.md
-file.path(salida, "README.md")
-file.path("equipos/bogota-equipo00/README.md")
-
+file.copy(from = file.path("equipos", "bogota-equipo00", "README.md"), to = file.path(salida, "README.md"))
 
