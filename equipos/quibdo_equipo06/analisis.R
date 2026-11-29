@@ -2,15 +2,15 @@
 # Copia este archivo a equipos/tu-ciudad-tu-equipo/analisis.R y trabaja alli
 # Cada DECISION es una fila de decisiones.csv. Escribela cuando la tomes
 
-# Nombre 1: [Nombre integrante 1]
-# Nombre 2: [Nombre integrante 2]
+# Nombre 1: [Nombre Maria Alejandra Tovar]
+# Nombre 2: [Nombre Karen Camila Cordoba]
 
 library(ape)
 library(nlme)
 
 # Ciudades: bogota, barranquilla, pasto, quibdo
 
-equipo <- "ciudad-equipoXX" # Tienes que modificar la ciudad y el numero
+equipo <- "quibdo_equipo06" # Tienes que modificar la ciudad y el numero
 salida <- file.path("equipos", equipo)
 
 datos <- read.csv("datos/birdbase/birdbase.csv", check.names = FALSE, stringsAsFactors = FALSE)
@@ -22,11 +22,15 @@ colibries <- datos[datos$`Family IOC 15.1` == "Trochilidae", ]
 
 masa <- colibries$"Average Mass"
 
+# check.names = FALSE conserva los nombres originales, que tienen espacios
+datos <- read.csv("datos/birdbase/birdbase.csv", check.names = FALSE, stringsAsFactors = FALSE)
+
+View(datos)
 
 # --- DECISION 2. Transformar o no --------------------------------------------
 # Sin transformar, logaritmo, raiz cuadrada
 
-log_masa <- log(masa)
+log_masa <- sqrt(masa)
 
 
 # --- DECISION 3. Como resumir la altitud -------------------------------------
@@ -45,8 +49,8 @@ convertir_altitud <- function(x) {
   numerico
 }
 
-norm_min <- convertir_altitud(colibries$"NormMin")
-norm_max <- convertir_altitud(colibries$"NormMax")
+norm_min <- convertir_altitud(colibries$"Xmin")
+norm_max <- convertir_altitud(colibries$"Xmax")
 altitud <- (norm_min + norm_max) / 2
 
 colibries$"Scientific Name" <- colibries$`Latin (BirdLife > IOC > Clements>AviList)`
