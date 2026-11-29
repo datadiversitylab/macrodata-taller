@@ -1,13 +1,13 @@
-equipo,decision,opcion,alternativas,justificacion,momento
-ciudad-equipoxx,Fuente de masa corporal,,,,
-ciudad-equipoxx,Transformacion de la masa,,,,
-ciudad-equipoxx,Resumen de la altitud,,,,
-ciudad-equipoxx,Especies con limites codificados como letra,,,,
-ciudad-equipoxx,Especies con masa o altitud faltante,,,,
-ciudad-equipoxx,Arbol filogenetico,,,,
-ciudad-equipoxx,Numero de arboles,,,,
-ciudad-equipoxx,Politomias,,,,
-ciudad-equipoxx,Ramas de longitud cero,,,,
-ciudad-equipoxx,Emparejamiento de nombres,,,,
-ciudad-equipoxx,Modelo,,,,
-ciudad-equipoxx,Error de medicion,,,,
+equipo;decision;opcion;alternativas;justificacion;momento
+quibdo_equipo05;Fuente de masa corporal;Average Mass;;Representa la especie completa.Por sexo hay sesgo puede presentar  dimorfismo ;Antes de correrlo 
+quibdo_equipo05;Transformacion de la masa;Logaritmo;;La masa varia de forma multiplicativa y su distribucion puede presentar sesgado;Antes de correrlo 
+quibdo_equipo05;Resumen de la altitud;Punto medio del rango normal ;;Indica donde vive normalmente vive la especie ;Antes de correrlo 
+quibdo_equipo05;Especies con limites codificados como letra;Convertirlas al punto medio del intervalo ;;Conserva la infomacion total de la zona ;Antes de correrlo 
+quibdo_equipo05;Especies con masa o altitud faltante;X;;No tenemos especies con masa faltante ;Antes de correrlo 
+quibdo_equipo05;Arbol filogenetico;McTavish;;Incluye casi todas las espacies de colibries con taxonomia mas actualizada.;Despues de correrlo 
+quibdo_equipo05;Numero de arboles;Uno;;Es un arbol de sintesis unico ;Despues de correrlo 
+quibdo_equipo05;Politomias;X;;No presenta politomias;Antes de correrlo 
+quibdo_equipo05;Ramas de longitud cero;Dejarlas como estan ;;No afectan ;Antes de correrlo 
+quibdo_equipo05;Emparejamiento de nombres;Sinonimia manual con una lista Taxonomica ;;Coincidencia exacta pierde las especies que cambiaron de genero o nombre.;Antes de correrlo 
+quibdo_equipo05;Modelo;PGLS con lambda de Pagel ;;Las especies emparentadas no son independientes ;Antes de correrlo 
+quibdo_equipo05;Error de medicion;No modelarlo ;;La base no trae error estandar ni numero de individuos por especie ;Antes de correrlo 
