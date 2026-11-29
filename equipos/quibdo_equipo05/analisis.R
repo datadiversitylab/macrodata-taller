@@ -2,15 +2,15 @@
 # Copia este archivo a equipos/tu-ciudad-tu-equipo/analisis.R y trabaja alli
 # Cada DECISION es una fila de decisiones.csv. Escribela cuando la tomes
 
-# Nombre 1: [Nombre integrante 1]
-# Nombre 2: [Nombre integrante 2]
+# Nombre 1: Maria José Arango Rodríguez
+# Nombre 2: Laura Ariadna Gutiérrez Chacón
 
 library(ape)
 library(nlme)
 
 # Ciudades: bogota, barranquilla, pasto, quibdo
 
-equipo <- "ciudad-equipoXX" # Tienes que modificar la ciudad y el numero
+equipo <- "quibdo_equipo05" # Tienes que modificar la ciudad y el numero
 salida <- file.path("equipos", equipo)
 
 datos <- read.csv("datos/birdbase/birdbase.csv", check.names = FALSE, stringsAsFactors = FALSE)
@@ -64,7 +64,9 @@ tabla <- data.frame(
 # Y si usas uno solo o una muestra de la posterior
 
 arbol <- read.tree("datos/arboles/McTavish.tre")
+Ntip(arbol)
 
+is.binary(arbol)
 
 # --- DECISION 7. Como empatar los nombres ------------------------------------
 # Exacto, sinonimia manual con una lista taxonomica, busqueda difusa
