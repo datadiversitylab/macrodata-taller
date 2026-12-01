@@ -1,0 +1,2 @@
+"equipo","respuesta","predictor","estimado","error_estandar","ic_inferior","ic_superior","valor_p","n","modelo","arbol"
+"pasto-equipo13","log(masa corporal)","Normin y Normax - Promedio",0.0567981074161128,0.0279536923081241,0.00200987725727534,0.11158633757495,0.043629241545479,366,"Modelo de movimiento Browniano (corBrownian)","Arbol McTavish 2025 - habia mayor representatividad"

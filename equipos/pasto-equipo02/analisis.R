@@ -19,15 +19,19 @@ colibries <- datos[datos$`Family IOC 15.1` == "Trochilidae", ]
 
 # --- DECISION 1. Que columna de masa -----------------------------------------
 # Average Mass, solo machos, solo hembras, punto medio de minimo y maximo
+# ind sin sexar y se saca el promedio de maximo y minimo
 
-masa <- colibries$"Average Mass"
+spp_av <- c()
+for(i in seq_along(colibries[,1])){
+  spp_av[i] <- mean(c(colibries$`Unsexed MinMass`[i], colibries$`Unsexed MaxMass`[i]), na.rm = TRUE)
+}
 
-
+masa <- spp_av
+masa
 # --- DECISION 2. Transformar o no --------------------------------------------
 # Sin transformar, logaritmo, raiz cuadrada
 
 log_masa <- log(masa)
-
 
 # --- DECISION 3. Como resumir la altitud -------------------------------------
 # NormMin, NormMax, punto medio del rango normal, punto medio de Xmin y Xmax
@@ -45,11 +49,17 @@ convertir_altitud <- function(x) {
   numerico
 }
 
-norm_min <- convertir_altitud(colibries$"NormMin")
-norm_max <- convertir_altitud(colibries$"NormMax")
-altitud <- (norm_min + norm_max) / 2
+norm_min <- convertir_altitud(colibries$NormMin)
+norm_max <- convertir_altitud(colibries$NormMax)
+altitud <- (norm_min + norm_max)/2
 
-colibries$"Scientific Name" <- colibries$`Latin (BirdLife > IOC > Clements>AviList)`
+#!xmin <- convertir_altitud(colibries$Xmin)
+#xmax <- convertir_altitud(colibries$Xmax)
+#puntomedio_x <- (xmin + xmax) / 2
+#altitud <- (puntomedio_normal + puntomedio_x)/ 2 
+
+altitud
+colibries$"Scientific Name" <- colibries$`eBird/Clements (V2024b)`
 
 tabla <- data.frame(
   especie = colibries$`Scientific Name`,
@@ -58,6 +68,7 @@ tabla <- data.frame(
   stringsAsFactors = FALSE
 )
 
+tabla
 
 # --- DECISION 5. Que arbol ---------------------------------------------------
 # McGuire et al. 2014, rtrees con Jetz et al. 2012, megatree de McTavish 2025
@@ -92,6 +103,12 @@ all(rownames(tabla) == arbol$tip.label)
 
 # --- DECISION 6. Politomias y ramas de longitud cero -------------------------
 # Resolver al azar, colapsar, dejarlas, reemplazar los ceros
+# Revisar el arbol antes de confiar en el
+is.rooted(arbol) # te dice si el arbol tiene raiz o no
+is.binary(arbol) # te dice si el arbol es binario
+is.ultrametric(arbol) # te dice si es ultrametrico o no
+any(arbol$edge.length == 0)  #algun valor es verdadero
+
 
 if (!is.binary(arbol)) arbol <- multi2di(arbol)
 arbol$edge.length[arbol$edge.length == 0] <- 1e-8
