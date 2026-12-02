@@ -197,7 +197,7 @@ file.path(salida, "analisis.R")
 # Ahora copiamos el template de decisiones.csv a tu capeta. No olvides llenarlo
 file.path(salida, "decisiones.csv")
 
-# Copia a tu path y modifica el README.md
+## Copia a tu path y modifica el README.md
 file.path(salida, "README.md")
 file.path("equipos/pasto_equipo01/README.md")
 
