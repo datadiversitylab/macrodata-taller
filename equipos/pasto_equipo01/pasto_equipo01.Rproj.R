@@ -8,7 +8,7 @@
 library(ape)
 library(nlme)
 
-# Ciudades: bogota, barranquilla, pasto, quibdo
+# Ciudades: Pasto
 
 equipo <- "pasto_equipo01" # Tienes que modificar la ciudad y el numero
 salida <- file.path("equipos", equipo)
@@ -18,13 +18,12 @@ colibries <- datos[datos$`Family IOC 15.1` == "Trochilidae", ]
 
 
 # --- DECISION 1. Que columna de masa -----------------------------------------
-# Average Mass, solo machos, solo hembras, punto medio de minimo y maximo
+# Masa mínima de hembras, machos y sin sexar
 
 masa <- colibries$"Average Mass"
 sum(is.na(colibries$"Female MinMass"))
 sum(is.na(colibries$"Male MinMass"))
 sum(is.na(colibries$"Unsexed MinMass"))
-sum(is.na(colibries$"Average Mass"))
 
 spp_av <- c()
 for(i in seq_along(colibries[,1])){
@@ -33,13 +32,13 @@ for(i in seq_along(colibries[,1])){
 
 
 # --- DECISION 2. Transformar o no --------------------------------------------
-# Sin transformar, logaritmo, raiz cuadrada
+# Logaritmo natural
 
 log_masa <- log(spp_av)
 
 
 # --- DECISION 3. Como resumir la altitud -------------------------------------
-# NormMin, NormMax, punto medio del rango normal, punto medio de Xmin y Xmax
+# NormMin y NormMax
 
 norm_min = as.numeric(colibries$NormMin)
 norm_max = as.numeric(colibries$NormMax)
@@ -51,8 +50,7 @@ for(i in seq_along(norm_min)){
 
 altitud <- spp_al
 
-sum(is.na(spp_al))
-summary(spp_al)
+sum(is.na(altitud))
 
 # --- DECISION 4. Especies con L, F o M --------NO LO USAMOS------------------
 # Descartar, convertir al punto medio, imputar, tratar como categorica
@@ -70,6 +68,8 @@ summary(spp_al)
 ##norm_max <- convertir_altitud(colibries$"NormMax")
 ##altitud <- (norm_min + norm_max) / 2##
 
+#----Se empleó la columna AviList v1 2025 para disponer de una taxonomía actualizada-----#
+
 colibries$"Scientific Name" <- colibries$`AviList v1 2025`
 
 tabla <- data.frame(
@@ -78,6 +78,8 @@ tabla <- data.frame(
   altitud_km = altitud / 1000,
   stringsAsFactors = FALSE
 )
+
+sum(is.na(tabla))
 
 #Eliminar especies NA#
 
@@ -90,11 +92,13 @@ sum(is.na(tabla$especie))
 # 3. Contar los valores "NA" escritos como texto
 sum(tabla$especie == "NA", na.rm = TRUE)
 
-# 4. Eliminar las filas con NA reales y "NA" como texto
+# 4. Eliminar las filas con NA reales y "NA" como texto. También los NaN que hay en masa y altitud.
 tabla2 <- tabla[
   !is.na(tabla$especie) &
     trimws(tabla$especie) != "NA" &
-    trimws(tabla$especie) != "",
+    trimws(tabla$especie) != "" &
+    is.finite(tabla$log_masa) &
+    is.finite(tabla$altitud_km),
 ]
 
 # 5. Revisar cuántos registros quedan
@@ -102,6 +106,8 @@ nrow(tabla2)
 
 # 6. Comprobar que ya no existan NA
 sum(is.na(tabla2$especie))
+sum(is.na(tabla2$log_masa))
+sum(is.na(tabla2$altitud_km))
 
 
 # --- DECISION 5. Que arbol ---------------------------------------------------
@@ -112,7 +118,7 @@ arbol <- read.tree("datos/arboles/McGuire.tre")
 
 
 # --- DECISION 7. Como empatar los nombres ------------------------------------
-# Exacto, sinonimia manual con una lista taxonomica, busqueda difusa
+# Se empataron nombres exactos
 
 tabla2$especie_arbol <- gsub(" ", "_", tabla2$especie)
 en_ambos <- intersect(arbol$tip.label, tabla2$especie_arbol)
@@ -124,19 +130,22 @@ write.csv(data.frame(especie = no_empataron), file.path(salida, "nombres_sin_emp
 # --- DECISION 8. Que especies excluir ----------------------------------------
 # Casos completos, imputacion por genero, imputacion filogenetica
 
-tabla3 <- tabla2[!is.na(tabla2$log_masa) & !is.na(tabla2$altitud_km), ]
-tabla3 <- tabla2[tabla2$especie_arbol %in% en_ambos, ]
+tabla3 <- tabla2[
+  !is.na(tabla2$log_masa) &
+    !is.na(tabla2$altitud_km) &
+    tabla2$especie_arbol %in% en_ambos,
+]
 
 arbol <- drop.tip(arbol, setdiff(arbol$tip.label, tabla3$especie_arbol))
 rownames(tabla3) <- tabla3$especie_arbol
 tabla4 <- tabla3[arbol$tip.label, ]
 
 # Sin este TRUE nada de lo que sigue sirve
-all(rownames(tabla) == arbol$tip.label)
-
+all(rownames(tabla4) == arbol$tip.label)
+anyDuplicated(tabla3$especie_arbol)
 
 # --- DECISION 6. Politomias y ramas de longitud cero -------------------------
-# Resolver al azar, colapsar, dejarlas, reemplazar los ceros
+# Resolver al azar y agrega ramas de longitud cero para las nuevas que crea
 
 if (!is.binary(arbol)) arbol <- multi2di(arbol)
 arbol$edge.length[arbol$edge.length == 0] <- 1e-8
@@ -147,7 +156,7 @@ arbol$edge.length[arbol$edge.length == 0] <- 1e-8
 
 modelo <- gls(log_masa ~ altitud_km,
               correlation = corPagel(1, phy = arbol, form = ~especie_arbol),
-              data = tabla, method = "ML")
+              data = tabla4, method = "ML")
 
 summary(modelo)
 
@@ -158,17 +167,17 @@ coeficientes <- summary(modelo)$tTable
 intervalo <- confint(modelo)
 
 resultados <- data.frame(
-  equipo = equipo,
-  respuesta = "log(masa corporal)",
-  predictor = "DESCRIBE AQUI COMO RESUMISTE LA ALTITUD",
+  equipo = "pasto_equipo01",
+  respuesta = "Logaritmo de masa corporal",
+  predictor = "Promedio a partir de NormMin y NormMax",
   estimado = coeficientes["altitud_km", "Value"],
   error_estandar = coeficientes["altitud_km", "Std.Error"],
   ic_inferior = intervalo["altitud_km", 1],
   ic_superior = intervalo["altitud_km", 2],
   valor_p = coeficientes["altitud_km", "p-value"],
   n = nrow(tabla),
-  modelo = "DESCRIBE AQUI EL MODELO QUE AJUSTASTE",
-  arbol = "DESCRIBE AQUI QUE ARBOL USASTE",
+  modelo = "PGLS con estructura de correlación de Pagel (lambda)",
+  arbol = "McGuirel et al. (2014)",
   stringsAsFactors = FALSE
 )
 
@@ -190,6 +199,6 @@ file.path(salida, "decisiones.csv")
 
 # Copia a tu path y modifica el README.md
 file.path(salida, "README.md")
-file.path("equipos/bogota-equipo00/README.md")
+file.path("equipos/pasto_equipo01/README.md")
 
 
