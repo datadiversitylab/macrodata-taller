@@ -201,4 +201,4 @@ file.path(salida, "decisiones.csv")
 file.path(salida, "README.md")
 file.path("equipos/pasto_equipo01/README.md")
 
-
+## Tabla de decisiones actualizada y subida a la carpeta ##
