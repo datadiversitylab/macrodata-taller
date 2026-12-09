@@ -1,0 +1,2 @@
+"equipo","respuesta","predictor","estimado","error_estandar","ic_inferior","ic_superior","valor_p","n","modelo","arbol"
+"pasto_equipo01","Logaritmo de masa corporal","Promedio a partir de NormMin y NormMax",0.107279188356641,0.0316081099108679,0.0453284313119565,0.169229945401326,0.000816797760203137,366,"PGLS con estructura de correlación de Pagel (lambda)","McGuirel et al. (2014)"
