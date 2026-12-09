@@ -1,0 +1,2 @@
+"equipo","respuesta","predictor","estimado","error_estandar","ic_inferior","ic_superior","valor_p","n","modelo","arbol"
+"quibdo_equipo01","log(masa corporal)","Punto medio del rango normal",0.0877131814125357,0.0266278237462136,0.0355236058832767,0.139902756941795,0.00112365835241917,264,"corPagel","MacTavish"

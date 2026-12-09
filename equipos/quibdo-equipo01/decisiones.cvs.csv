@@ -1,0 +1,13 @@
+equipo;decision;opcion;alternativas;justificacion;momento
+ciudad-equipoxx;Fuente de masa corporal;Average Mass;;Se utilizó Average Mass porque es una medida representativa de la masa colporar de cada una de las especies. Mientras que las variables de punto medio, minimo y máximo y las diferenciadas por sexo son valores que no representan la masa típica de cada especie.;Antes correr los análisis,
+ciudad-equipoxx;Transformacion de la masa;Log ;Raíz cuadrada;Tras realizar un histográma de los datos sin transformar, se observa un a concentración a la parte izquierda. Al hacer una transformación logaritmica el histograma  muestra una distribucion que se apróxima a la normal.;
+ciudad-equipoxx;Resumen de la altitud;Punto medio del rango normal ;;Nos permite  comparar el rango altitudinal en el que habita cada especie.;
+ciudad-equipoxx;Especies con limites codificados como letra;Eliminar las especies con categoria L, F o M.;;Se eliminan porque no hay un críterio que permita establecer exactamente a que valor pertenece cada categoria.;
+ciudad-equipoxx;Especies con masa o altitud faltante;;;;
+ciudad-equipoxx;Arbol filogenetico;McTavish.tre ;;Se utilizó el Árbol Mctavish.tre, debido a que selecciona la taxónomia de las especies actualizado.;
+ciudad-equipoxx;Numero de arboles;#1;;Se utilizó el Árbol Mctavish.tre por ser el mas actualizado. Además de que no contamos con evidencia sufuciente para determinar cuál es el mas adecuado para las especies.;
+ciudad-equipoxx;Politomias;Resolver al azar.;;;
+ciudad-equipoxx;Ramas de longitud cero;;;;
+ciudad-equipoxx;Emparejamiento de nombres;;;;
+ciudad-equipoxx;Modelo;corPagel;CorBrwniano;Se escogio el modelo corPagel de acuerdo al valor AIC:56,72 inferior con respecto al CorBrowniano;
+ciudad-equipoxx;Error de medicion;;;;

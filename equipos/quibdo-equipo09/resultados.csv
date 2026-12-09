@@ -1,0 +1,2 @@
+equipo,respuesta,predictor,estimado,error_estandar,ic_inferior,ic_superior,valor_p,n,modelo,arbol
+quibdo_equipo09,log(masa corporal),Punto medio Xmin y Xmax,0.30146530838773,0.12562797561514,0.0552390007313798,0.54769161604408,0.0238680545339402,28,Pagel,McTavish.tre
