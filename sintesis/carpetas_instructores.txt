@@ -1,0 +1,3 @@
+# Carpetas de ejemplo preparadas por los instructores. No entran a la sintesis
+# Una carpeta por linea
+bogota-equipo00

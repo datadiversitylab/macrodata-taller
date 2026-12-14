@@ -7,3 +7,4 @@ equipos/mi-ciudad-equipoNN/*
 *.Rproj
 datos/colibries_listo.RData
 .DS_Store
+sintesis/reanalisis/*
