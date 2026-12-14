@@ -1,5 +1,5 @@
-Fecha: 2026-12-13 20:42:47 MST
-Commit analizado: 8fa795205205a00134aef85ccecd5cf5cd69e48a
+Fecha: 2026-12-13 21:11:54 MST
+Commit analizado: 07aae6ebf19e471aaa55aa0453d019c5a211fb91
 Tolerancia (fraccion del error estandar): 0.01
 Corridas para scripts aleatorios: 10
 Limite por corrida (segundos): 1800
@@ -22,18 +22,18 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] ape_5.8-1
+[1] nlme_3.1-168 ape_5.8-1   
 
 loaded via a namespace (and not attached):
- [1] doParallel_1.0.17       cli_3.6.5               nlme_3.1-168           
- [4] rlang_1.3.0             generics_0.1.4          clusterGeneration_1.3.8
- [7] scatterplot3d_0.3-45    quadprog_1.5-8          grid_4.5.1             
-[10] expm_1.0-0              MASS_7.3-65             lifecycle_1.0.5        
-[13] foreach_1.5.2           numDeriv_2016.8-1.1     compiler_4.5.1         
-[16] igraph_2.1.4            codetools_0.2-20        coda_0.19-4.1          
-[19] pkgconfig_2.0.3         Rcpp_1.1.0              DEoptim_2.2-8          
-[22] fastmatch_1.1-8         rstudioapi_0.17.1       optimParallel_1.0-2    
-[25] maps_3.4.3              phangorn_2.12.1         lattice_0.22-7         
-[28] digest_0.6.37           mnormt_2.1.2            parallel_4.5.1         
-[31] magrittr_2.0.5          Matrix_1.7-3            tools_4.5.1            
-[34] iterators_1.0.14        combinat_0.0-8          phytools_2.5-2         
+ [1] doParallel_1.0.17       cli_3.6.5               rlang_1.3.0            
+ [4] generics_0.1.4          clusterGeneration_1.3.8 scatterplot3d_0.3-45   
+ [7] quadprog_1.5-8          grid_4.5.1              expm_1.0-0             
+[10] MASS_7.3-65             lifecycle_1.0.5         foreach_1.5.2          
+[13] numDeriv_2016.8-1.1     compiler_4.5.1          igraph_2.1.4           
+[16] codetools_0.2-20        coda_0.19-4.1           pkgconfig_2.0.3        
+[19] Rcpp_1.1.0              DEoptim_2.2-8           fastmatch_1.1-8        
+[22] rstudioapi_0.17.1       optimParallel_1.0-2     maps_3.4.3             
+[25] phangorn_2.12.1         lattice_0.22-7          digest_0.6.37          
+[28] mnormt_2.1.2            parallel_4.5.1          magrittr_2.0.5         
+[31] Matrix_1.7-3            tools_4.5.1             iterators_1.0.14       
+[34] combinat_0.0-8          phytools_2.5-2         

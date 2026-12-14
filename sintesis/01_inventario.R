@@ -2,7 +2,6 @@
 # Aplica las reglas de sintesis/plan_analisis.md, seccion "Que entra y que no"
 # Correr desde la raiz del repositorio: source("sintesis/01_inventario.R")
 # Salidas: sintesis/inventario_equipos.csv, sintesis/efectos_reanalisis.csv, sintesis/info_inventario.txt
-# Los comentarios van sin tildes para evitar problemas de codificacion entre sistemas
 
 
 # --- Parametros del plan -----------------------------------------------------
@@ -90,7 +89,7 @@ falla_internet <- function(registro) {
             registro, ignore.case = TRUE))
 }
 
-# Marca las fallas que vienen de la maquina que corre la sintesis y no del equipo
+# Marca las fallas que vienen de el computador que corre la sintesis y no del equipo
 clasificar <- function(captura, registro_ruta) {
   if (!grepl("^error", captura$estado)) return(captura)
   registro <- if (file.exists(registro_ruta)) readLines(registro_ruta, warn = FALSE) else character(0)
@@ -136,10 +135,9 @@ correr_script <- function(carpeta, script, corrida, dir_equipo, destinos) {
     saveRDS(captura, rds)
     return(captura)
   }
+  # No guardamos esta falla porque suele venir de nuestro propio codigo y no del equipo. La proxima corrida lo vuelve a intentar
   if (!file.exists(rds)) {
-    captura <- list(estado = "error: la corrida termino sin guardar resultados", modelos = list())
-    saveRDS(captura, rds)
-    return(captura)
+    return(list(estado = paste("error: la corrida termino sin guardar resultados. Ver", basename(registro_ruta)), modelos = list()))
   }
   clasificar(readRDS(rds), registro_ruta)
 }
@@ -245,7 +243,12 @@ evaluar <- function(carpeta) {
   })
   fila$modelos_capturados <- length(capturas[[1]]$modelos)
   if (fila$modelos_capturados == 0) {
-    return(cerrar("revisar", 5, "el script no ajusta modelos con nlme::gls, requiere una regla propia"))
+    llamadas <- if (is.null(capturas[[1]]$llamadas)) 0 else capturas[[1]]$llamadas
+    if (llamadas == 0) {
+      return(cerrar("revisar", 5, "no se detecto ninguna llamada a nlme::gls, el script usa otra funcion o el trazo no funciono"))
+    }
+    return(cerrar("revisar", 5, paste0("gls se llamo ", llamadas, " vez(ces) pero no se pudo resumir el modelo: ",
+                                       paste(unique(capturas[[1]]$errores), collapse = " | "))))
   }
   if (any(sapply(efectos, is.null))) {
     return(cerrar("revisar", 5, "ningun modelo tiene un solo predictor, requiere una regla propia"))
