@@ -84,7 +84,7 @@ arbol <- read.tree("datos/arboles/McTavish.tre")
 # --- DECISION 6. Politomias y ramas de longitud cero -------------------------
 # Resolver al azar, colapsar, dejarlas, reemplazar los ceros
 #No hay politomias ni ramas de longitud = 0, el arbol es completamente binario
-
+set.seed(123)
 if (!is.binary(arbol)) arbol <- multi2di(arbol)
 arbol$edge.length[arbol$edge.length == 0] <- 1e-8
 
@@ -130,7 +130,7 @@ all(rownames(tabla) == arbol$tip.label)
 
 
 #Pagel presenta el mayor ajuste lo que signfica que hay señal filogenetica
-model <- gls(log_masa ~ altitud_km,
+modelo <- gls(log_masa ~ altitud_km,
               correlation = corPagel(1, phy = arbol, form = ~especie_arbol),
               data = tabla, method = "ML")
 
