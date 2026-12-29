@@ -10,7 +10,7 @@ library(nlme)
 
 # Ciudades: bogota, barranquilla, pasto, quibdo
 
-equipo <- "quibdo_equipo02" # Tienes que modificar la ciudad y el numero
+equipo <- "quibdo-equipo02" # Tienes que modificar la ciudad y el numero
 salida <- file.path("equipos", equipo)
 
 datos <- read.csv("datos/birdbase/birdbase.csv", check.names = FALSE, stringsAsFactors = FALSE)
@@ -63,7 +63,7 @@ tabla <- data.frame(
 # McGuire et al. 2014, rtrees con Jetz et al. 2012, megatree de McTavish 2025
 # Y si usas uno solo o una muestra de la posterior
 
-arbol <- read.tree("datos/arboles/McTavish.tre")
+arbol <- read.tree("datos/arboles/McGuire.tre")
 
 
 # --- DECISION 7. Como empatar los nombres ------------------------------------
@@ -93,6 +93,7 @@ all(rownames(tabla) == arbol$tip.label)
 # --- DECISION 6. Politomias y ramas de longitud cero -------------------------
 # Resolver al azar, colapsar, dejarlas, reemplazar los ceros
 
+set.seed(123)
 if (!is.binary(arbol)) arbol <- multi2di(arbol)
 arbol$edge.length[arbol$edge.length == 0] <- 1e-8
 
@@ -115,15 +116,15 @@ intervalo <- confint(modelo)
 resultados <- data.frame(
   equipo = equipo,
   respuesta = "log(masa corporal)",
-  predictor = "DESCRIBE AQUI COMO RESUMISTE LA ALTITUD",
+  predictor = "Altitud (km):Utilizamos el punto medio del rango normal",
   estimado = coeficientes["altitud_km", "Value"],
   error_estandar = coeficientes["altitud_km", "Std.Error"],
   ic_inferior = intervalo["altitud_km", 1],
   ic_superior = intervalo["altitud_km", 2],
   valor_p = coeficientes["altitud_km", "p-value"],
   n = nrow(tabla),
-  modelo = "DESCRIBE AQUI EL MODELO QUE AJUSTASTE",
-  arbol = "DESCRIBE AQUI QUE ARBOL USASTE",
+  modelo = "PGLS con lambda de Pagel",
+  arbol = "McGuire et al. 2014",
   stringsAsFactors = FALSE
 )
 

@@ -1,2 +1,2 @@
 "equipo","respuesta","predictor","estimado","error_estandar","ic_inferior","ic_superior","valor_p","n","modelo","arbol"
-"quibdo_equipo02","log(masa corporal)","DESCRIBE AQUI COMO RESUMISTE LA ALTITUD",0.0867567048885261,0.0264943950233531,0.0348286448505768,0.138684764926475,0.00119976985494812,266,"DESCRIBE AQUI EL MODELO QUE AJUSTASTE","DESCRIBE AQUI QUE ARBOL USASTE"
+"quibdo-equipo02","log(masa corporal)","Altitud (km):Utilizamos el punto medio del rango normal",0.0869996452626472,0.0299287159984936,0.0283404398020721,0.145658850723222,0.00402037131477644,224,"PGLS con lambda de Pagel","McGuire et al. 2014"
