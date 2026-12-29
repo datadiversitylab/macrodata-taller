@@ -2,7 +2,7 @@
 
 ## Quienes somos
 
-Maria Alejandra Peláez-Martínez (Universidad del Quindío) y Maria Luisa Yepes Zambrano.
+Maria Alejandra Peláez-Martínez (Universidad del Quindío) y Maria Luisa Yepes Zambrano (UNIVERSIDAD DE MARIA LUISA). Contacto: mariaa.pelaezm@uqvirtual.edu.co
 
 ## Que hicimos
 
